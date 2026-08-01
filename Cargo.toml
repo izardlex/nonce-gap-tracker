@@ -1,0 +1,9 @@
+[package]
+name = "nonce-gap-tracker"
+version = "0.1.0"
+edition = "2021"
+authors = ["Thijs Weber"]
+description = "Track sequential account nonces from a JSONL transaction log and flag gaps"
+license = "MIT"
+
+[dependencies]
