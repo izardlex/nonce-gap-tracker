@@ -121,6 +121,18 @@ mod tests {
     }
 
     #[test]
+    fn sorts_unordered_input() {
+        let records = [record("0xa", 6), record("0xa", 2), record("0xa", 4)];
+        let reports = build_reports(&records);
+        assert_eq!(reports[0].first_nonce, 2);
+        assert_eq!(reports[0].last_nonce, 6);
+        assert_eq!(
+            reports[0].gaps,
+            vec![Gap { from: 3, to: 3 }, Gap { from: 5, to: 5 }]
+        );
+    }
+
+    #[test]
     fn single_nonce_has_no_gaps() {
         let reports = build_reports(&[record("0xa", 42)]);
         assert_eq!(reports[0].first_nonce, 42);
