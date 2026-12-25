@@ -54,6 +54,9 @@ With `--json`:
 | 1 | At least one nonce gap |
 | 2 | Bad flags or unreadable log |
 
+`--address` only narrows which accounts are reported. Other accounts are
+dropped before gap detection, so the exit codes above still apply unchanged.
+
 ## Tests
 
 ```sh
